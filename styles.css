@@ -1,0 +1,5154 @@
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* This kills the horizontal scroll globally */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+
+/* --- KEEP DESKTOP CLEAN --- */
+@media (min-width: 992px) {
+    .dropdown:hover .dropdown-menu {
+        display: block !important;
+        height: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+}
+
+/* --- DESKTOP NAVIGATION SYSTEM (Over 992px) --- */
+@media (min-width: 992px) {
+    /* Hide the mobile arrow on desktop */
+    .dropdown > a::after {
+        display: none !important;
+    }
+
+    /* Restore hover behavior */
+    .dropdown:hover .dropdown-menu {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important;
+        display: block !important;
+        height: auto !important; /* Forces it to ignore the mobile '0' height */
+    }
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #001f54;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    background: transparent;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    z-index: 1000;
+    transition: none;
+}
+
+.site-header.scrolled {
+    display: none !important;
+}
+
+/* Update the container to take up more width */
+.container {
+    max-width: 1400px; /* Increased from 1200px to allow it to spread out more */
+    margin: 0 auto;
+    padding: 0 40px;   /* Adding breathing room on the edges */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+/* Specific Logo positioning */
+.logo {
+    display: flex;
+    align-items: center;
+    margin-left: -20px; /* This "nudges" the logo further to the left */
+}
+
+.logo img {
+    height: 55px; /* Slightly larger for better visibility */
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.5)); /* Adds pop against the dark top */
+}
+
+/* Adds a nice hover effect so users know it's clickable */
+.logo:hover img {
+    transform: scale(1.05);
+}
+
+/* Navigation container - Reduced gap to shift things right */
+.main-nav > ul {
+    display: flex;
+    gap: 18px; /* Reduced from 24px to bring items closer together */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation Links - Slightly smaller font */
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;        /* This keeps them bold */
+    font-size: 15px;        /* This keeps the slightly smaller, elegant size */
+    transition: all 0.3s ease;
+    display: block;
+    padding: 8px 0;
+    line-height: 1;
+    letter-spacing: 0.3px;   /* Reduced the spacing since they aren't caps anymore */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+    /* text-transform: uppercase;  <-- REMOVED THIS LINE */
+}
+
+.main-nav a:hover {
+    color: rgb(255, 145, 0);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgb(4, 0, 34);
+    min-width: 220px;
+    list-style: none;
+    margin: 0;
+    padding: 10px 0;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+}
+
+.dropdown-menu li a:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+
+/* Badge Container */
+/* Enhanced Badge Container */
+/* Long, Bold Badge Container */
+/* The Yellow Banner Box */
+.badge-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(255, 145, 0); 
+    /* Horizontal padding (60px) makes the box long and elegant */
+    padding: 9px 60px;         
+    border-radius: 100px;
+    margin-bottom: -20px;
+    gap: 20px;
+    z-index: 10;
+    position: relative;
+    /* This ensures the box grows if the text gets bigger */
+    width: auto;
+    min-width: fit-content;
+    box-shadow: 0 10px 30px rgba(255, 145, 0, 0.4);
+}
+
+/* The Icon - Sized to match big text */
+.moving-icon {
+    width: 35px; /* Increased size */
+    height: 35px;
+    color: rgb(4, 0, 34); /* Theme Blue */
+    flex-shrink: 0; /* Prevents icon from squishing */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: rotateIcon 5s linear infinite;
+}
+
+.moving-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* The Bold Text */
+.badge-text {
+    color: rgb(4, 0, 34) !important; /* Theme Blue */
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 24px !important;     /* Large and impressive */
+    font-weight: 900 !important;    /* Heavy/Bold */
+    letter-spacing: 0.5px;
+    white-space: nowrap;            /* Keeps it on one line */
+    line-height: 1;                 /* Prevents extra height issues */
+    opacity: 0;
+    transform: translateY(15px);
+    animation: textSlideUp 1s forwards ease-out 0.6s; /* 0.6s delay so the yellow box lands first */
+}
+
+/* Add this keyframe at the bottom of your CSS */
+@keyframes textSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smooth Rotation */
+@keyframes rotateIcon {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+
+/* Container for floating icons */
+.floating-icons-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 87%;
+    height: 80%;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Base style for icons */
+.floating-icon {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.979); /* Subtle transparency */
+    font-size: 45px !important;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.2));
+    animation: drift 7s ease-in-out infinite alternate;
+    z-index: 6;
+}
+
+/* Unique Positions for Graduation Cap icon */
+.pos-1 { top: 25%; right: 2%; font-size: 55px; animation-duration: 8s; animation-delay: 1s; }
+
+
+/* The slow "Up and Down" drift animation */
+@keyframes drift {
+    0% { transform: translateY(0) rotate(-5deg); }
+    100% { transform: translateY(-35px) rotate(10deg); }
+}
+
+/* Keep it responsive - fewer icons on tablets, none on phones */
+@media (max-width: 1024px) {
+    .pos-5, .pos-6 { display: none; } /* Remove 2 icons on tablets */
+}
+
+@media (max-width: 768px) {
+    .floating-icons-container { display: none; } /* Hide all on mobile for clarity */
+}
+
+
+
+/* Adjust the Hero Title to sit nicely below the larger badge */
+.hero-title {
+    margin-top: 15px !important;
+}
+
+
+
+.hero-logo {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 150px;
+    height: auto;
+    z-index: 20;
+    filter: drop-shadow(2px 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+@media (max-width: 768px) {
+    .hero-logo {
+        width: 120px;
+        top: 20px;
+        left: 20px;
+    }
+}
+
+#hero {
+    color: white;
+    min-height: 100vh;           /* Lock it to exactly the screen height */
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* This automatically centers everything vertically */
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 60px 20px;             /* Remove the 120px padding that was pushing it down */
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    filter: brightness(1.12) contrast(1.08) saturate(1.18);
+    z-index: 1;
+    /* Add this line below */
+    animation: zoomInOut 15s infinite alternate ease-in-out;
+}
+
+/* Responsive adjustment for Desktop */
+@media (min-width: 768px) {
+    .stats {
+        grid-template-columns: repeat(4, 1fr); /* 4 in a row for desktop */
+    }
+}
+
+.icon-circle {
+    width: 40px;
+    height: 40px;
+    background: white;
+    color: var(--primary-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.stat-info .highlight {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--accent-orange);
+    line-height: 1;
+}
+
+.stat-info .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* This animation handles the zoom in and out */
+@keyframes zoomInOut {
+    0% {
+        transform: scale(1); /* Original size */
+    }
+    100% {
+        transform: scale(1.15); /* Zooms in by 15% */
+    }
+}
+
+#hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* We increased the first rgba value to 0.85 to make the top darker */
+    background: linear-gradient(
+        to bottom,
+        rgba(4, 0, 34, 0.95) 0%,    /* Darker at the very top for logo/nav visibility */
+        rgba(4, 0, 34, 0.60) 20%,   /* Fades out quickly to show the photo */
+        rgba(4, 0, 34, 0.20) 50%,   /* Lightest in the middle */
+        rgba(4, 0, 34, 0.75) 100%   /* Darkens again at the bottom for the CTA area */
+    );
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1000px;
+    padding-top: -20px;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: floatUpGroup 1.5s forwards ease-out 0.2s;
+}
+
+#hero h1,
+#hero p,
+.stats div,
+.cta {
+    color: #ffffff !important;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.hero-title {
+    font-size: 60px;
+    margin: 0 0 20px 0;
+    margin-bottom: -20px !important;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: floatInFromLeft 1.2s forwards ease-out;
+}
+
+@keyframes floatInFromLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes floatUpGroup {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.typewriter {
+    /* 1. Make the font significantly larger */
+    font-size: 28px; 
+    
+    /* 2. Use a thicker font weight */
+    font-weight: 700; 
+
+    margin-bottom: 40px !important;
+    
+    /* 3. Change color to pure white for maximum contrast */
+    color: #ffffff; 
+    
+    /* 4. Stronger text shadow to pull it away from the background trees */
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9); 
+    
+    margin-bottom: 40px;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    /* 5. Update the blinking cursor color to white to match */
+    border-right: .15em solid #ffffff; 
+    
+    animation: 
+        typing 4s steps(45) forwards,
+        blink-caret 0.75s step-end infinite,
+        hide-cursor 0.1s forwards 4s;
+}
+
+/* Ensure the yellow span inside it stays your brand orange/yellow */
+.typewriter .delay {
+    color: rgb(255, 145, 0);
+    font-weight: 800; /* Extra bold for the highlighted part */
+}
+
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: rgb(255, 145, 0) } }
+@keyframes hide-cursor { to { border-right: none; } }
+
+.delay { animation-delay: 2.2s !important; }
+
+
+.hero-subtitle.typewriter {
+    margin-bottom: 20px; /* Reduced from 40px */
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px; /* Reduced gap for a tighter look */
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+/* Stat pill - Compact and Slim */
+.stat-item {
+    background: rgba(4, 0, 34, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 25px; /* Reduced padding to make it shorter */
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+    /* Remove any min-width that was forcing it to be long */
+    min-width: auto; 
+}
+
+/* Vertical Stack for text */
+.stat-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    line-height: 1.1; /* Tighter spacing between lines */
+}
+
+/* Yellow Number (Top) */
+.stat-info .highlight {
+    color: rgb(255, 145, 0) !important;
+    font-weight: 800;
+    font-size: 16px; /* Slightly smaller for compactness */
+    margin-bottom: 2px;
+}
+
+/* White Label (Bottom) */
+.stat-info .label {
+    color: white !important;
+    font-size: 10px; /* Small font for labels */
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    text-align: left;
+    max-width: 80px; /* Forces long text to wrap */
+}
+
+/* Icon circle - smaller to match the new slim height */
+.icon-circle {
+    width: 32px !important;
+    height: 32px !important;
+    background: white !important;
+    color: rgb(4, 0, 34) !important;
+    border-radius: 50% !important;
+    font-size: 14px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Text Wrapper - This creates the vertical stack */
+.stat-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+}
+
+/* Yellow Number (Top) */
+.stat-info .highlight {
+    color: rgb(255, 145, 0);
+    font-weight: 800;
+    font-size: 18px;
+}
+
+/* White Label (Bottom) */
+.stat-info .label {
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+/* CTA - solid yellow/orange with dark text + yellow arrow in dark circle */
+.cta {
+    display: inline-flex;
+    align-items: center;
+    background: rgb(255, 145, 0) !important;
+    color: rgb(4, 0, 34) !important;
+    padding: 14px 32px !important;
+    border-radius: 999px !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 8px 28px rgba(255, 145, 0, 0.45) !important;
+    transition: all 0.3s ease;
+    margin-top: 30px !important;
+    gap: 10px;
+}
+
+.cta:hover {
+    background: rgb(240, 130, 0) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(255, 145, 0, 0.6) !important;
+}
+
+/* Down arrow inside dark circle */
+/* Container to keep arrow and button together */
+.cta-container {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px; /* Space from the text above */
+}
+
+/* The Arrow Circle */
+/* Container to stack arrow and button */
+.scroll-indicator {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 60px; /* Space from the stats above */
+}
+
+/* The Orange Button Styling (Restored) */
+.cta {
+    display: inline-flex;
+    align-items: center;
+    background: rgb(255, 145, 0) !important;
+    color: rgb(4, 0, 34) !important;
+    padding: 16px 40px !important;
+    border-radius: 999px !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 8px 28px rgba(255, 145, 0, 0.45) !important;
+    transition: all 0.3s ease;
+    z-index: 5;
+    position: relative;
+    text-transform: none;
+}
+
+.cta:hover {
+    background: rgb(240, 130, 0) !important;
+    transform: translateY(2px); /* Slight sink on hover */
+    box-shadow: 0 4px 15px rgba(255, 145, 0, 0.4) !important;
+}
+
+/* The Dark Arrow Circle */
+/* Container to stack arrow and button */
+.scroll-indicator {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 80px; /* Adjust this to move the whole unit up or down */
+}
+
+/* The Orange Button */
+.cta {
+    display: inline-flex;
+    align-items: center;
+    background: rgb(255, 145, 0) !important;
+    color: rgb(4, 0, 34) !important;
+    padding: 18px 45px !important; /* Slightly larger for a premium feel */
+    border-radius: 999px !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 10px 30px rgba(255, 145, 0, 0.4) !important;
+    transition: all 0.3s ease;
+    z-index: 5;
+    position: relative;
+}
+
+/* The Arrow Circle - Positioned on the EDGE */
+.down-arrow {
+    background: rgb(4, 0, 34) !important;
+    color: rgb(255, 145, 0) !important;
+    border-radius: 50% !important;
+    width: 50px; /* Slightly bigger circle */
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px !important;
+    position: absolute;
+    
+    /* This is the magic line: */
+    top: -12px; /* Exactly half of the height (44px / 2) to sit on the edge */
+    
+    z-index: 10;
+    animation: bounceOnEdge 1s infinite ease-in-out;
+}
+
+/* The Pulse Ring */
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4); 
+    animation: pulseOut 1s infinite ease-out;
+    pointer-events: none;
+}
+
+/* Updated Bounce Animation for the edge */
+@keyframes bounceOnEdge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); } /* Smaller bounce so it stays near the edge */
+}
+
+@keyframes pulseOut {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* Small tweak to your button to ensure it works with the overlay */
+.cta-button {
+    position: relative;
+    z-index: 5;
+    /* keep your existing orange background and padding here */
+}
+
+/* Remaining sections unchanged */
+.quote {
+    font-size: 20px;
+    font-style: italic;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+
+@media (max-width: 768px) {
+    .grid { flex-direction: column; align-items: center; }
+    h1 { font-size: 36px; }
+    .stats { flex-direction: column; gap: 20px; }
+}
+
+#services {
+    scroll-margin-top: 0px; /* Ensures the scroll lands exactly at the start */
+    padding-top: 80px;      /* Reduced from 100px */
+}
+
+/* Ensure the section uses a standard block flow instead of side-by-side flex */
+.services-section {
+    padding: 100px 0;
+    background: #ffffff;
+    width: 100%;
+    display: block; /* Changes from flex to block to prevent the 'side-by-side' scramble */
+}
+
+/* Center the container content */
+/* Update this specific block in your CSS */
+.services-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: block !important; /* Forces the header's flex behavior to stop here */
+    height: auto;
+}
+
+
+/* Small bold text above the main heading */
+.section-tagline {
+    display: block;
+    color: rgb(255, 145, 0); /* Your theme orange/yellow */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px; /* Creates that 'luxury' spaced-out look */
+    text-align: center;
+    margin-bottom: -4px;  /* Space between tagline and main title */
+    width: 100%;
+}
+.section-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgb(4, 0, 34);
+    margin-top: 0;       /* Removes extra top space */
+    margin-bottom: 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.section-subheading {
+    font-size: 18px;
+    color: #4a5568;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+    text-align: center;
+}
+
+/* Fix the Grid scramble */
+.services-grid {
+    display: grid;
+    /* Reduced min-width to 250px so they can fit more per row if needed, 
+       but they will stretch to fill the container length */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 25px;
+    width: 100%;
+}
+
+/* --- MOBILE RESPONSIVENESS CHECK --- */
+@media (max-width: 768px) {
+    .section-heading { 
+        font-size: 32px; 
+    }
+
+    .services-grid { 
+        /* Forces exactly 1 column on phones to prevent horizontal 'breaking' */
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+
+    .service-card { 
+        /* Reduces padding slightly so text doesn't feel 'squished' on narrow screens */
+        padding: 25px 20px; 
+        /* Ensures the box never gets wider than the phone screen */
+        width: auto; 
+    }
+    
+    .section-subheading {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+}
+
+/* EXTRA SMALL PHONES (iPhone SE, etc) */
+@media (max-width: 380px) {
+    .service-card h3 {
+        font-size: 22px; /* Shrinks title slightly so it doesn't wrap awkwardly */
+    }
+}
+
+/* Card adjustments to prevent overlapping */
+.service-card {
+    background: #ffffff;
+    border-radius: 15px;
+    /* Reduced top/bottom padding to 20px to 'squash' the height */
+    /* Increased left/right padding to 30px to 'stretch' the width */
+    padding: 20px 30px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Keeps content and 'Learn More' at opposite ends */
+    text-align: left;
+    height: auto; /* Allow height to shrink to the content size */
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 50px rgba(4, 0, 34, 0.15);
+    border-color: rgba(255, 145, 0, 0.3);
+}
+
+/* Icon Box Styling */
+.service-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 145, 0, 0.1);
+    color: rgb(255, 145, 0);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    background: rgb(255, 145, 0);
+    color: white;
+}
+
+.service-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: rgb(4, 0, 34);
+    margin-bottom: 8px;
+}
+
+.service-card p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Learn More Button */
+.learn-more {
+    color: rgb(255, 145, 0);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.3s ease;
+}
+
+.learn-more:hover {
+    gap: 12px; /* Moves the arrow on hover */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .section-heading { font-size: 32px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { padding: 30px; }
+}
+
+
+/* --- CAMPUS HIGHLIGHTS SECTION STYLES --- */
+
+.highlights-section {
+    padding: 100px 0;
+    background: #fdfdfd;
+    width: 100%;
+    position: relative;
+    clear: both; /* Prevents overlapping with the section above */
+}
+
+/* Force the container to stack vertically since the global .container is flex */
+.highlights-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    height: auto !important; 
+}
+
+.highlights-grid {
+    display: grid;
+    /* Responsive columns: 350px width ensures they look like 'Packages' */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    width: 100%;
+    margin-top: 50px;
+    will-change: transform; /* Pre-optimizes for the hover effects */
+    backface-visibility: hidden; /* Prevents tiny flickers */
+}
+
+.highlight-card {
+    height: 500px; /* Tall 'Package' style inspired by Flight Centre */
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    transform: translateZ(0); /* Forces GPU acceleration (makes it buttery smooth) */
+}
+
+.highlight-card:hover {
+    transform: translateY(-15px);
+}
+
+/* Background Image Classes - Replace names with your actual files */
+.highlight-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    transition: transform 0.6s ease;
+    background-color: rgb(4, 0, 34); /* Placeholder color while image loads */
+    content-visibility: auto; /* Highly recommended: browser only renders it when near viewport */
+}
+
+.highlight-card:hover .highlight-image {
+    transform: scale(1.1); /* Slight zoom on hover */
+}
+
+.mt-kenya-bg { background-image: url('images/Mount-Kenya.jpg'); }
+.nhs-bg { background-image: url('images/NHS.JPG'); }
+.graduation-bg { background-image: url('images/Graduation.JPG'); }
+
+/* THE VISIBILITY OVERLAY */
+.highlight-overlay {
+    /* Deeper dark gradient to make white and yellow text pop */
+    background: linear-gradient(
+        to top, 
+        rgba(4, 0, 34, 0.98) 0%, 
+        rgba(4, 0, 34, 0.75) 45%, 
+        transparent 100%
+    );
+    padding: 45px 30px;
+    width: 100%;
+    color: #ffffff;
+    z-index: 2;
+}
+
+/* Yellow Category Visibility Fix */
+.highlight-overlay .category {
+    color: rgb(255, 145, 0); /* Your theme orange */
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 8px;
+    /* Critical: dark shadow so it is visible even on bright photos */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); 
+}
+
+.highlight-overlay h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    margin: 5px 0;
+    color: #ffffff;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.highlight-overlay p {
+    font-size: 16px;
+    line-height: 1.5;
+    opacity: 0.9;
+    color: #f0f0f0;
+    margin: 0;
+}
+
+/* MOBILE RESPONSIVENESS CHECK */
+@media (max-width: 768px) {
+    .highlights-grid {
+        grid-template-columns: 1fr; /* Stacks cards on top of each other on phones */
+    }
+    .highlight-card {
+        height: 420px; /* Slightly shorter cards for mobile screens */
+    }
+    .highlight-overlay h3 {
+        font-size: 26px;
+    }
+}
+
+
+
+
+
+/* --- WHY JOIN US SECTION --- */
+
+.why-join-section {
+    background-color: rgb(4, 0, 34); /* Your Brand Dark Blue */
+    padding: 70px 0;
+    color: #ffffff;
+    width: 100%;
+    position: relative;
+    clear: both;
+    margin-bottom: 60px;
+}
+
+.why-join-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    height: auto !important;
+}
+
+/* Adjusting global heading colors for dark background */
+.section-tagline.light {
+    color: rgb(255, 145, 0); /* Keep the brand orange */
+}
+
+.section-heading.light {
+    color: #ffffff;
+    margin-bottom: 60px;
+}
+
+.why-join-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    width: 100%;
+    text-align: center;
+}
+
+.why-item {
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.why-item:hover {
+    transform: translateY(-10px);
+}
+
+/* Icon Styling */
+.why-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 145, 0, 0.1); /* Subtle orange glow */
+    border: 2px solid rgb(255, 145, 0);
+    color: rgb(255, 145, 0);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 25px auto;
+    transition: all 0.3s ease;
+}
+
+.why-item:hover .why-icon {
+    background: rgb(255, 145, 0);
+    color: rgb(4, 0, 34);
+    box-shadow: 0 0 20px rgba(255, 145, 0, 0.4);
+}
+
+.why-item h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.why-item p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .why-join-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+}
+
+
+
+/* --- FAMOUS EVENTS SECTION --- */
+
+.events-section {
+    padding: 100px 0; /* Standardized spacing */
+    background: #ffffff;
+    width: 100%;
+    position: relative;
+    display: block;
+    clear: both; /* Prevents overlap from the blue Why Join Us section */
+}
+
+/* This is the missing piece that forces the footer down */
+.events-wrapper {
+    display: flex !important;
+    flex-direction: column !important; 
+    align-items: center;
+    height: auto !important; 
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    width: 100%;
+    margin-top: 50px;
+}
+
+.event-card {
+    height: 450px; 
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.event-image-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Content at bottom like Flight Centre */
+    transition: transform 0.6s ease;
+}
+
+/* Add your images here */
+.int-night-img { background-image: url('images/banquet9.jpg'); }
+.banquet-img { background-image: url('images/banquet21.jpg'); }
+.camping-img { background-image: url('images/camping.jpg'); }
+
+.event-card:hover .event-image-bg {
+    transform: scale(1.1);
+}
+
+/* Flight Centre Style Gradient & Text */
+.event-overlay-content {
+    padding: 30px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+    color: white;
+    text-align: left;
+}
+
+.event-label {
+    background: rgb(255, 145, 0);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.event-overlay-content h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    margin: 0 0 10px 0;
+    color: white;
+}
+
+.event-overlay-content p {
+    font-size: 15px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.9);
+    margin: 0;
+}
+
+
+
+
+
+/* --- STATS COUNTER SECTION --- */
+.stats-counter-section {
+    padding: 80px 0;
+    background: #ffffff;
+    width: 100%;
+    clear: both;
+    display: block;
+    position: relative;
+}
+
+/* We use a specific wrapper because your global .container has a fixed 80px height */
+.stats-counter-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    text-align: center;
+}
+
+.counter-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.counter-icon {
+    width: 70px;
+    height: 70px;
+    background: rgb(255, 145, 0);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(255, 145, 0, 0.2);
+}
+
+.counter-item h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgb(4, 0, 34);
+    margin: 0;
+    line-height: 1;
+}
+
+.counter-item p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #4a5568;
+    margin-top: 10px;
+    text-transform: capitalize;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .stats-counter-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    .counter-item h2 { font-size: 36px; }
+}
+
+
+
+
+.testimonials-section {
+    padding: 100px 0;
+    background: #fdfdfd;
+    width: 100%;
+    clear: both; /* Prevents footer overlap */
+    overflow: hidden;
+}
+
+.testimonials-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.testimonial-carousel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+    position: relative; /* ADD THIS: Keeps buttons inside this section */
+    width: 100%;
+}
+
+.testimonial-viewport {
+    width: 100%;
+    max-width: 1000px; /* Adjust based on your preferred width for 3 cards */
+    overflow: hidden; /* This hides the 4th and 5th cards */
+    position: relative;
+    padding: 40px 0; /* Space for the scaled-up active card */
+}
+
+/* Dots Styling (Add this to your CSS) */
+.carousel-dots {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #ddd;
+    border-radius: 50%;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: rgb(255, 145, 0); /* Your theme orange */
+    transform: scale(1.2);
+}
+
+.testimonial-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 400px;
+    overflow: visible;
+    position: relative;
+}
+
+.testimonial-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); /* Elastic smooth slide */
+    align-items: center;
+}
+
+.testimonial-card {
+    min-width: 280px; /* Fixed width so math stays consistent */
+    flex: 0 0 33.333%;
+    height: 350px;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.6s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    opacity: 0.3;
+    transform: scale(0.8);
+    cursor: pointer;
+}
+
+/* THE FOCUS EFFECT */
+.testimonial-card.active {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 20px 50px rgba(255, 145, 0, 0.2);
+    border: 2px solid rgb(255, 145, 0);
+    z-index: 2;
+}
+
+/* Mobile: Show only 1 card in the center */
+@media (max-width: 768px) {
+    .testimonial-card {
+        flex: 0 0 100%;
+    }
+}
+
+/* Hover effect for the side cards */
+.testimonial-card:not(.active):hover {
+    transform: scale(0.9) translateY(-10px); /* Slight lift */
+    opacity: 0.8;
+    box-shadow: 0 15px 30px rgba(255, 145, 0, 0.1);
+}
+
+/* Enhanced glow for the active card */
+.testimonial-card.active:hover {
+    transform: scale(1.12); /* Slight extra pop */
+    box-shadow: 0 25px 60px rgba(255, 145, 0, 0.25);
+}
+
+/* Photo hover effect */
+.testimonial-card:hover .alumni-photo {
+    border-color: rgb(255, 145, 0);
+    transform: rotate(5deg);
+    transition: 0.3s;
+}
+
+.alumni-photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: #eee;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 20px;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.testimonial-card h4 { margin: 10px 0 5px; color: rgb(4,0,34); font-weight: 800; }
+.testimonial-card span { font-size: 13px; color: #777; font-weight: 600; }
+.stars { color: rgb(255, 145, 0); margin-top: 10px; }
+
+.active-testimonial-text {
+    max-width: 800px;
+    margin-top: 60px;
+    font-size: 18px;
+    font-style: italic;
+    color: #444;
+    line-height: 1.8;
+    min-height: 150px;
+    transition: opacity 0.3s;
+}
+
+/* Mobile: Show only 1 card */
+@media (max-width: 768px) {
+    .testimonial-card:not(.active) { display: none; }
+    .active-testimonial-text { padding: 0 20px; font-size: 16px; }
+}
+
+/* Navigation Buttons */
+.nav-btn {
+    position: absolute;
+    top: 35%; /* Centers them vertically relative to the cards */
+    background: white;
+    border: 2px solid rgb(255, 145, 0);
+    color: rgb(255, 145, 0);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20; /* Ensures they are clickable on top of cards */
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: rgb(255, 145, 0);
+    color: white;
+}
+
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nav-btn { top: auto; bottom: -20px; } /* Move arrows below on mobile */
+    .prev-btn { left: 30%; }
+    .next-btn { right: 30%; }
+}
+
+
+
+
+
+
+/* --- 2. THE FOOTER FIX --- */
+.main-footer {
+    background: rgb(4, 0, 34); /* Your deep blue theme */
+    color: white;
+    padding: 80px 0 20px;
+    width: 100%;
+    clear: both;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    /* Adjusting to 4 columns: Brand is slightly wider */
+    grid-template-columns: 1.2fr 1fr 1fr 1fr; 
+    gap: 40px;
+}
+
+.footer-logo {
+    max-width: 160px;
+    height: auto;
+    display: block;
+    margin-top: -40px;
+    margin-bottom: 10px;
+    /* REMOVE: filter: brightness(0) invert(1); */
+    /* ADD THIS: */
+    filter: none !important; 
+    mix-blend-mode: normal;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #f0f0f0;
+    font-size: 15px;
+}
+
+.footer-links li i {
+    font-size: 12px;
+    color: #ff9100; /* Maxwell Orange */
+    transition: transform 0.3s ease;
+}
+
+.footer-links li a {
+    color: #f0f0f0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* Subtle animation for Quick Links when hovered */
+.footer-links li:hover i.fa-chevron-right {
+    transform: translateX(5px);
+    color: white;
+}
+
+.footer-links li:hover a {
+    color: white;
+}
+
+/* Responsive fix for 4 columns */
+@media (max-width: 1024px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr; /* 2x2 grid on tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* Stacked on phones */
+        text-align: left; /* Keep left aligned for easier reading with icons */
+    }
+}
+
+.brand-col p {
+    color: #cbd5e0;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.footer-col h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    position: relative;
+    color: rgb(255, 145, 0); /* Maxwell Orange */
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #cbd5e0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+
+
+.contact-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    color: #cbd5e0;
+    align-items: flex-start;
+}
+
+.contact-item i {
+    color: rgb(255, 145, 0);
+    margin-top: 5px;
+}
+
+.contact-item span {
+    color: #f0f0f0;
+    font-size: 15px;
+    line-height: 1.5;
+    flex: 1; /* Allows text to take up remaining space */
+}
+
+/* Limit the width of the description text */
+.brand-description {
+    max-width: 250px; /* Adjust this number to make it narrower or wider */
+    margin-bottom: 25px;
+}
+
+.brand-description p {
+    color: #ffffff !important;
+    line-height: 1.6;
+    font-size: 15px;
+    margin: 0;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: flex-start; /* Ensures they align with the text above */
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: rgb(255, 145, 0);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    font-size: 14px;
+    color: #718096;
+}
+
+/* Responsive: Stack columns on tablets and phones */
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .contact-item {
+        justify-content: center;
+    }
+    .social-links {
+        justify-content: center;
+    }
+}
+
+/* --- 3. RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+    .event-card {
+        height: 400px;
+    }
+    .events-wrapper {
+        padding: 0 20px;
+    }
+}
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   ADMISSIONS HERO SECTION - FULL CONSOLIDATED CODE
+   ========================================================================== */
+
+   /* Ensure Navbar behaves like the Homepage */
+header {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+
+
+   .admissions-hero {
+    position: relative;
+    /* Height adjusted to give text breathing room */
+    height: auto !important; 
+    min-height: 400px;
+    display: flex !important;
+    align-items: centre !important; /* Centered vertically to balance the dip */
+    padding-top: 130px !important;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden !important; 
+    z-index: 1;
+    margin-top: 0 !important;
+}
+
+.hero-overlay {
+    background: rgba(4, 0, 34, 0.65) !important;
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    z-index: 2; /* Sits behind text */
+}
+
+.admissions-container {
+    max-width: 800px;
+    z-index: 5; /* Forces text to stay on top of the curve dip */
+    position: relative;
+    text-align: center;
+}
+
+/* --- THE ORANGE BADGE --- */
+.est-badge {
+    background: rgb(255, 145, 0) !important;
+    color: rgb(4, 0, 34) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 20px !important;
+    border-radius: 50px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 12px !important;
+    /* REDUCED MARGIN to bring "Join Our Community" closer */
+    margin-bottom: -10px !important; 
+    box-shadow: 0 4px 15px rgba(255, 145, 0, 0.3);
+}
+
+.admissions-container h1 {
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 52px !important;
+    font-weight: 900 !important;
+    margin-top: 0 !important; 
+    margin-bottom: 15px !important;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+}
+
+.admissions-container p {
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+    max-width: 600px;
+    margin: 0 auto !important;
+    opacity: 0.95;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* ==========================================================================
+   THE FLIGHT CENTRE CURVE (CONCAVE DIP)
+   ========================================================================== */
+
+.hero-curve-wrapper {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100px !important;
+    line-height: 0 !important;
+    z-index: 4 !important; /* Sits above overlay but below text (z-index 5) */
+    transform: translateY(10px); /* Lowered slightly so it looks "decent" and doesn't overlap text */
+    pointer-events: none; /* Allows user to click things "through" the white area */
+}
+
+/* The beige border line - now a thin rim instead of a solid block */
+.curve-background-line {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 5px !important; /* Thin border line look */
+    background: #f4f1ea !important; 
+    z-index: 1 !important;
+}
+
+.curve-container {
+    position: relative !important;
+    width: 100% !important;
+    z-index: 2 !important;
+}
+
+.curve-container svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100px !important;
+    filter: drop-shadow(0px -5px 10px rgba(0,0,0,0.1)); /* Soft edge shadow */
+}
+
+.curve-container svg path {
+    fill: white !important; /* The white concave dip */
+}
+
+/* ==========================================================================
+   CONTENT SECTION - THE CONNECT
+   ========================================================================== */
+
+.next-content-section {
+    background-color: #f4f1ea !important; /* Matches the beige border */
+    padding: 100px 0;
+    min-height: 300px;
+    position: relative;
+    z-index: 1;
+    margin-top: -1px; /* Prevents tiny pixel gaps between hero and content */
+}
+
+
+
+/* ==========================================================================
+   ADMISSIONS CONTENT BODY
+   ========================================================================== */
+
+.admissions-container-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.section-title-area {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-title-area .subtitle {
+    color: #ff9100;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 14px;
+    margin-bottom: -5px;
+}
+
+.section-title-area h2 {
+    color: #040022;
+    font-size: 42px;
+    font-weight: 800;
+    margin-top: 0 !important; /* Removes the default gap above the heading */
+    margin-bottom: 10px; /* Space between the heading and the underline */
+}
+
+.title-underline {
+    width: 60px;
+    height: 4px;
+    background: #ff9100;
+    margin: 0 auto;
+}
+
+/* Policy Grid Layout */
+.policy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.policy-card.main-policy h3 {
+    color: #040022;
+    font-size: 28px;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.level-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.level-item:last-child { border: none; }
+
+.level-num {
+    font-size: 24px;
+    font-weight: 900;
+    color: rgba(4, 0, 34, 0.1);
+}
+
+.level-text strong {
+    color: #040022;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.level-text p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Application Notice Box */
+.application-notice-box {
+    background: #040022;
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(4,0,34,0.2);
+}
+
+.notice-content {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.notice-content i {
+    font-size: 50px;
+    color: #ff9100;
+}
+
+.notice-text h4 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #ff9100;
+}
+
+.notice-text p {
+    font-size: 16px;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+    .policy-grid { grid-template-columns: 1fr; }
+    .section-title-area h2 { font-size: 32px; }
+}
+
+
+
+/* ==========================================================================
+   APPLY NOW LINK STYLING
+   ========================================================================== */
+
+.apply-now-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    color: #ff9100 !important; /* Matches your orange theme */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+}
+
+.apply-now-link i {
+    font-size: 14px !important; /* Smaller arrow icon */
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effect */
+.apply-now-link:hover {
+    border-bottom: 2px solid #ff9100;
+}
+
+.apply-now-link:hover i {
+    transform: translateX(5px); /* Arrow nudges forward on hover */
+}
+
+/* Ensure the container has enough vertical space for the link */
+.application-notice-box {
+    padding: 50px 40px !important;
+}
+
+
+
+
+
+/* ==========================================================================
+   APPLICATION REQUIREMENTS SECTION
+   ========================================================================== */
+
+.application-redirect-section {
+    padding: 100px 20px;
+    background-color: #fbfaf8; /* Very light beige to contrast with white curve */
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.redirect-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Header Styling */
+.small-caps-subtitle {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ff9100; /* Theme Orange */
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.redirect-header {
+    text-align: center;
+    margin-bottom: 60px; /* Adjust this from 40px to 80px depending on preference */
+}
+
+.redirect-header h2 {
+    color: #040022; /* Theme Navy */
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.title-accent-line {
+    width: 50px;
+    height: 3px;
+    background: #ff9100;
+    margin: 0 auto 40px;
+}
+
+/* The Card Styling */
+.application-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 145, 0, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.card-icon i {
+    font-size: 28px;
+    color: #ff9100;
+}
+
+.card-content p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* The Button */
+.portal-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #040022;
+    color: white !important;
+    padding: 18px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(4, 0, 34, 0.2);
+}
+
+.portal-button:hover {
+    background-color: #ff9100;
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(255, 145, 0, 0.3);
+}
+
+.support-text {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #888;
+}
+
+.support-text a {
+    color: #040022;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+
+
+
+
+/* ==========================================================================
+   ADMISSION AND GRADUATION REQUIREMENTS CONTENT DESIGN
+   ========================================================================== */
+
+.requirements-body-section {
+    padding: 80px 20px;
+    background-color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.requirements-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Age & MAP Row */
+.info-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.age-card {
+    background: #fbfaf8;
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 5px solid #ff9100;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card-header i { color: #ff9100; font-size: 24px; }
+.card-header h3 { margin: 0; color: #040022; font-size: 20px; }
+
+.age-list { list-style: none; padding: 0; }
+.age-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.age-list li strong { color: #ff9100; }
+
+.map-assessment-box h3 { color: #040022; font-size: 32px; margin-bottom: 20px; margin-top: 0; }
+
+.alert-box {
+    background: rgba(4, 0, 34, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Procedures Grid */
+.procedures-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.procedure-card {
+    padding: 40px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    position: relative;
+    border: 1px solid #eee;
+}
+
+.procedure-card.dark {
+    background: #040022;
+    color: white;
+}
+
+.proc-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    background: rgba(4, 0, 34, 0.08) !important; /* Soft navy tint */
+    color: #040022 !important; /* Deep navy for contrast */
+    padding: 6px 16px !important;
+    border-radius: 50px;
+    border: 1px solid rgba(4, 0, 34, 0.1);
+}
+
+.proc-badge.orange { background: #ff9100; color: #040022; }
+
+.check-list { list-style: none; padding: 0; margin-top: 25px; }
+.check-list li {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 12px;
+    font-size: 15px;
+}
+
+.check-list i { color: #ff9100; margin-top: 4px; }
+.check-list.light i { color: #ff9100; }
+
+/* Final Notice */
+.final-notice {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.final-notice h3 { color: #040022; margin-bottom: 15px; }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .info-row, .procedures-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================================
+   CURRICULUM GRID DESIGN
+   ========================================================================== */
+
+.curriculum-section {
+    padding: 80px 20px;
+    background-color: #f9f9f9;
+}
+
+.curriculum-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.curriculum-intro {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    color: #555;
+    font-size: 16px;
+}
+
+/* ==========================================================================
+   CENTERING CURRICULUM HEADER
+   ========================================================================== */
+
+.curriculum-section .redirect-header {
+    text-align: center; /* This centers the subtitle, title, and intro text */
+    margin-bottom: 50px;
+}
+
+.curriculum-section .small-caps-subtitle {
+    display: block;
+    margin-bottom: 5px !important; /* Tight spacing as requested before */
+}
+
+.curriculum-section h2 {
+    margin-top: 0 !important;
+    margin-bottom: 20px;
+}
+
+.curriculum-intro {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center;
+    max-width: 800px; /* Keeps the text from becoming too wide on desktop */
+}
+
+.curriculum-section .title-accent-line {
+    margin: 0 auto 40px; /* Centers the orange underline */
+}
+
+/* Grade Grid Layout */
+.grade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.grade-column {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-top: 4px solid #040022; /* Theme Navy */
+    transition: transform 0.3s ease;
+}
+
+.grade-column:hover {
+    transform: translateY(-5px);
+    border-top-color: #ff9100; /* Theme Orange on hover */
+}
+
+.grade-header {
+    background: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: #040022;
+    border-bottom: 1px solid #eee;
+}
+
+.course-list {
+    padding: 15px 0;
+}
+
+.course-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 14px;
+}
+
+.course-item:last-of-type { border-bottom: none; }
+
+.credits {
+    background: #fff4e6;
+    color: #ff9100;
+    font-weight: 800;
+    min-width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    margin-right: 15px;
+    font-size: 12px;
+}
+
+.course-item .name {
+    color: #444;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+/* Total Row Styling */
+.total-row {
+    background: #040022;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+}
+
+.total-row strong {
+    color: #ff9100;
+    font-size: 18px;
+}
+
+/* Responsive adjust for tablets */
+@media (max-width: 768px) {
+    .grade-grid { grid-template-columns: 1fr; }
+}
+
+
+
+/* ==========================================================================
+   GENERAL ACADEMIC REQUIREMENTS STYLING
+   ========================================================================== */
+
+.general-info-section {
+    padding: 80px 20px;
+    background-color: white;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.rule-card {
+    padding: 30px;
+    background: #fbfaf8;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.rule-card i {
+    font-size: 30px;
+    color: #ff9100;
+    margin-bottom: 15px;
+}
+
+.rule-card h4 {
+    color: #040022;
+    margin-bottom: 10px;
+}
+
+.rule-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Custom Table Styling */
+.sequence-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+}
+
+.sequence-box h3 {
+    text-align: center;
+    color: #040022;
+    margin-bottom: 30px;
+}
+
+.sequence-table-wrapper {
+    overflow-x: auto; /* Makes it scrollable on phones */
+}
+
+.custom-sequence-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.custom-sequence-table th {
+    background: #040022;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.custom-sequence-table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #444;
+}
+
+.dept-label {
+    font-weight: 800;
+    color: #ff9100 !important;
+    background: #fcfcfc;
+}
+
+.custom-sequence-table small {
+    display: block;
+    font-size: 11px;
+    color: #888;
+}
+
+.sequence-note {
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+
+/* ==========================================================================
+   GRADUATION & TESTING STYLING
+   ========================================================================== */
+
+.testing-center-box {
+    background: #040022;
+    color: white;
+    padding: 50px;
+    border-radius: 20px;
+    margin-top: -50px; /* Overlaps slightly with previous section for modern look */
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 20px 40px rgba(4,0,34,0.2);
+}
+
+.testing-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.testing-icon {
+    background: rgba(255,145,0,0.1);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ff9100;
+}
+
+.testing-icon i {
+    font-size: 30px;
+    color: #ff9100;
+}
+
+.testing-text h3 { color: white; margin: 10px 0; }
+.testing-text p { opacity: 0.9; line-height: 1.7; }
+
+/* Diploma Grid */
+.diploma-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.diploma-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.diploma-card.featured {
+    border: 2px solid #ff9100;
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.diploma-header {
+    background: #f8f9fa;
+    padding: 30px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.diploma-header h4 {
+    color: #040022;
+    margin: 0;
+    font-size: 20px;
+}
+
+.popular-tag {
+    background: #ff9100;
+    color: #040022;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.diploma-body {
+    padding: 30px;
+}
+
+
+.stat-item {
+    background: rgba(4, 0, 34, 0.7); /* Semi-transparent dark blue */
+    backdrop-filter: blur(10px);    /* The glass effect */
+    padding: 12px 25px;
+    border-radius: 50px;            /* Makes it a pill, not a circle */
+    display: flex;                  /* Aligns icon and text horizontally */
+    align-items: center;
+    gap: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 200px;
+}
+
+.stat-item .label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-item .value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ff9100;
+}
+
+.diploma-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Tablet adjust for the featured card */
+@media (max-width: 992px) {
+    .diploma-card.featured { transform: scale(1); }
+    .testing-content { flex-direction: column; text-align: center; }
+}
+
+
+
+/* ==========================================================================
+   GRADUATION REQUIREMENT TABLE SECTION
+   ========================================================================== */
+
+.grad-table-section {
+    padding: 40px 20px 100px;
+    background-color: #fcfcfc;
+    font-family: 'Poppins', sans-serif;
+}
+
+.requirements-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Centered Intro Title */
+.table-intro-title {
+    text-align: center;
+    margin-top: 80px;
+    margin-bottom: 25px;
+}
+
+.table-intro-title h3 {
+    color: #444;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Table Card Container */
+.table-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+/* Internal Card Header */
+.table-header {
+    background: #040022; /* Theme Navy */
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.table-header i { 
+    color: #ff9100; /* Theme Orange */
+    font-size: 20px; 
+}
+
+.table-header h3 { 
+    color: white; 
+    margin: 0; 
+    font-size: 22px; 
+    font-weight: 700;
+}
+
+/* Table Styling */
+.responsive-table-wrapper {
+    overflow-x: auto;
+}
+
+.grad-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.grad-detail-table th {
+    background: #f8f9fa;
+    padding: 18px;
+    text-align: center;
+    color: #040022;
+    font-weight: 800;
+    font-size: 14px;
+    border-bottom: 2px solid #eee;
+}
+
+.grad-detail-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #f1f1f1;
+    color: #555;
+    font-size: 15px;
+}
+
+/* Sidebar Column Style */
+.grad-detail-table td:first-child {
+    text-align: left;
+    padding-left: 30px;
+    font-weight: 600;
+    color: #040022;
+    background: #fdfdfd;
+}
+
+/* Hover Effect for Rows */
+.grad-detail-table tbody tr:hover {
+    background-color: rgba(255, 145, 0, 0.03);
+}
+
+/* Total Row Styling */
+.final-total-row td {
+    background: #fff4e6 !important; /* Soft Orange tint */
+    color: #040022 !important;
+    font-weight: 800 !important;
+    font-size: 18px !important;
+    border-top: 2px solid #ff9100;
+    padding: 20px !important;
+}
+
+.final-total-row td:first-child {
+    color: #ff9100 !important;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .grad-detail-table td:first-child {
+        padding-left: 15px;
+    }
+}
+
+
+
+
+
+/* ==========================================================================
+   NHS CONTENT STYLING
+   ========================================================================== */
+
+.nhs-content-section {
+    padding: 80px 20px;
+    background-color: white;
+}
+
+/* Four Pillars Grid */
+.nhs-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin: 50px 0 80px;
+}
+
+.pillar-card {
+    background: #fbfaf8;
+    padding: 40px 25px;
+    border-radius: 15px;
+    text-align: center;
+    border-bottom: 4px solid #040022;
+    transition: all 0.3s ease;
+}
+
+.pillar-card:hover {
+    transform: translateY(-10px);
+    border-bottom-color: #ff9100;
+    background: white;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+}
+
+.pillar-card i {
+    font-size: 35px;
+    color: #ff9100;
+    margin-bottom: 20px;
+}
+
+.pillar-card h4 {
+    color: #040022;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+/* Eligibility Row */
+.nhs-eligibility-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.eligibility-card {
+    background: white;
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+}
+
+.value-highlight-box {
+    background: #040022;
+    color: white;
+    padding: 50px 40px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.value-highlight-box h4 {
+    color: #ff9100;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.gold-seal {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 8px 20px;
+    border: 2px solid #ff9100;
+    color: #ff9100;
+    font-weight: 800;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* Responsive Scaling */
+@media (max-width: 992px) {
+    .nhs-eligibility-row { grid-template-columns: 1fr; }
+    .nhs-pillars-grid { grid-template-columns: 1fr 1fr; }
+}
+
+
+
+
+/* ==========================================================================
+   FEE STRUCTURE STYLING
+   ========================================================================== */
+
+.fees-body-section {
+    padding: 80px 20px;
+    background-color: #f9f9f9;
+}
+
+/* Summary Grid */
+.fee-summary-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* This centers the cards in the last row */
+    gap: 25px;
+    margin-bottom: 60px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.fee-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-top: 4px solid #040022;
+}
+
+.fee-grade {
+    font-weight: 800;
+    color: #040022;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.total-amount {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ff9100;
+    margin-bottom: 20px;
+}
+
+.total-amount span {
+    font-size: 14px;
+    color: #888;
+    margin-right: 5px;
+}
+
+.fee-breakdown {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    font-size: 13px;
+    color: #666;
+}
+
+.fee-breakdown li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+/* Payment Schedule Table */
+.payment-schedule-container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+}
+
+.payment-schedule-container h3 {
+    text-align: center;
+    color: #040022;
+    margin-bottom: 30px;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.schedule-table th {
+    background: #040022;
+    color: white;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.schedule-table td {
+    padding: 12px 15px;
+    border: 1px solid #eee;
+    font-size: 14px;
+    color: #444;
+}
+
+.subtotal-row td {
+    background: #fcfcfc;
+    color: #040022;
+}
+
+.annual-total-footer td {
+    background: #040022;
+    color: #ff9100 !important;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 20px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 992px) {
+    .fee-summary-grid { grid-template-columns: 1fr 1fr; }
+}
+
+
+
+
+
+
+/* ==========================================================================
+   INTERNATIONAL STUDENTS STYLING
+   ========================================================================== */
+
+.international-info-section {
+    padding: 80px 20px;
+    background-color: white;
+}
+
+/* Immigration Alert Box */
+.immigration-alert-box {
+    background: #fdf5f0; /* Soft orange tint */
+    border-left: 5px solid #ff9100;
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.alert-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.alert-header i { color: #ff9100; font-size: 28px; }
+.alert-header h3 { color: #040022; margin: 0; font-size: 24px; }
+
+.action-notice {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    border: 1px dashed #ff9100;
+}
+
+/* Grid Layout */
+.international-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+}
+
+.info-card, .checklist-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+}
+
+.info-card h4, .checklist-card h4 {
+    color: #040022;
+    font-size: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-card h4 i, .checklist-card h4 i { color: #ff9100; }
+
+/* Checklist Styling */
+.doc-list {
+    list-style: none;
+    padding: 0;
+}
+
+.doc-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.doc-list li i { color: #27ae60; font-size: 14px; } /* Green check for success */
+
+.contact-box, .sample-link-box {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    font-size: 14px;
+}
+
+.contact-box a { color: #ff9100; font-weight: 700; text-decoration: none; }
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .international-grid { grid-template-columns: 1fr; }
+}
+
+
+
+
+
+
+.schedule-table th {
+    background: #040022;
+    color: white;
+    padding: 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.time-col {
+    background: #f8f9fa;
+    border-right: 2px solid #eee;
+}
+
+.time-col strong {
+    display: block;
+    color: #040022;
+}
+
+.time-col small {
+    display: block;
+    color: #ff9100;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.shared-row {
+    background: #fffdfa !important;
+    font-weight: 600;
+}
+
+.shared-row td:not(.time-col) {
+    color: #040022;
+    font-style: italic;
+}
+
+.cat-tag {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    background: #040022;
+    color: white;
+    display: inline-block;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .responsive-table-wrapper {
+        overflow-x: auto;
+    }
+    .schedule-table {
+        min-width: 800px; /* Forces scroll on small screens to keep columns visible */
+    }
+}
+
+
+
+
+
+
+/*/////     SCHOOL TIMETABLE     ////*/
+.timetable-section {
+    padding: 60px 20px;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+}
+
+
+.requirements-container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Centered Header Styling */
+.centered { text-align: center; margin-bottom: 70px; }
+.small-caps-subtitle {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #ff9100;
+    font-weight: 700;
+}
+
+.title-accent-line {
+    width: 50px;
+    height: 3px;
+    background: #ff9100;
+    margin: 15px auto;
+    border-radius: 2px;
+}
+
+/* Enhanced Filter Box */
+.grade-filter-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.grade-filter-box label {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #040022;
+}
+
+.select-wrapper {
+    position: relative;
+    width: 280px;
+}
+
+.select-wrapper select {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    appearance: none;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    background: white;
+}
+
+.select-wrapper i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff9100;
+    pointer-events: none;
+}
+
+/* The Table Card Design */
+.table-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(4, 0, 34, 0.08);
+    overflow: hidden;
+}
+
+.table-header {
+    background: #040022;
+    color: white;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.table-header i { color: #ff9100; font-size: 20px; }
+
+/* Table Styling */
+.schedule-table { width: 100%; border-collapse: collapse; }
+
+.schedule-table th {
+    background: #040022;
+    color: rgba(255, 255, 255, 0.9);
+    padding: 18px 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.schedule-table td {
+    padding: 15px 10px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #444;
+}
+
+/* Highlights and Specials */
+.time-cell { 
+    background: #fafafa;
+    border-right: 3px solid #ff9100;
+}
+
+.time-cell strong { display: block; color: #040022; }
+.time-cell small { color: #ff9100; font-weight: 700; }
+
+.shared-row { background: #fffaf5 !important; font-weight: 600; }
+
+/* Sabbath Prep Visual Block */
+.sabbath-prep {
+    background: #f9f9f9;
+    color: #bbb;
+    font-style: italic;
+    font-size: 12px;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.02) 10px, rgba(0,0,0,0.02) 20px);
+}
+
+/* Tuesday Worship Highlighting */
+.worship-highlight {
+    background-color: #fff4e6 !important;
+    color: #ff9100 !important;
+    font-weight: 800 !important;
+}
+
+/* Mobile Responsiveness */
+.responsive-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+
+
+
+
+
+
+
+/*/////     CALENDAR PAGE      ////*/
+/* Centered Header Layout */
+.centered {
+    text-align: center;
+    margin-bottom: 60px; /* Increased space as discussed earlier */
+}
+
+/* The "OUR EVENTS" part */
+.small-caps-subtitle {
+    display: block; /* Ensures it stays on its own line */
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #ff9100;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* The "2025-2026 School Calendar" part */
+.centered h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: #040022;
+    margin: 0;
+}
+
+/* The Orange Line */
+.title-accent-line {
+    width: 60px;
+    height: 4px;
+    background: #ff9100;
+    margin: 20px auto 0; /* Centered with space above */
+    border-radius: 2px;
+}
+
+/* Responsive fix for mobile */
+@media (max-width: 600px) {
+    .centered h2 {
+        font-size: 26px;
+    }
+    .centered {
+        margin-bottom: 40px;
+    }
+}
+
+.calendar-focused-section {
+    padding: 80px 20px;
+    background-color: #f8f9fa;
+}
+
+.calendar-display-card {
+    max-width: 850px;
+    margin: 0 auto;
+    border-top: 5px solid #ff9100; /* Brand Accent */
+    min-height: 450px;
+}
+
+.calendar-container .centered {
+    margin-bottom: 70px; /* Increase this number to create more space */
+    text-align: center;  /* Ensures your title stays centered */
+}
+
+.activity-list {
+    list-style: none;
+    padding: 20px 40px;
+    margin: 0;
+}
+
+.activity-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: transform 0.2s ease;
+}
+
+.activity-list li:last-child { border-bottom: none; }
+
+.day-circle {
+    background: #040022;
+    color: #ff9100;
+    width: 65px;
+    height: 65px;
+    border-radius: 15px; /* Slightly squared for a modern look */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 145, 0, 0.3);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.day-circle.long-date {
+    font-size: 12px; /* Smaller font to fit "26 Mar - 06 Apr" */
+    line-height: 1.1;
+    padding: 5px;
+}
+
+.act-info strong {
+    display: block;
+    font-size: 18px;
+    color: #040022;
+    margin-bottom: 5px;
+}
+
+.act-info p {
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Bracket Styling specifically for the calendar */
+.important-bracket {
+    display: inline-block;
+    background: rgba(255, 145, 0, 0.1);
+    color: #ff9100;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 12px;
+    margin-left: 5px;
+    border: 1px solid #ff9100;
+}
+
+/* Animations for switching months */
+.month-content {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .activity-list { padding: 15px; }
+    .activity-list li { gap: 15px; }
+    .day-circle { width: 55px; height: 55px; font-size: 12px; }
+    .act-info strong { font-size: 16px; }
+}
+
+
+
+
+
+
+
+
+
+/* --- ABOUT US PAGE STYLING ---*/
+/* COLOR VARIABLES */
+:root {
+    --navy: #040022;
+    --orange: #ff9100;
+    --dark-grey: #444444; /* Normal Body Text */
+    --light-grey: #777777; /* Small sub-text */
+    --light-bg: #f8f9fa;
+}
+
+/* GLOBAL STYLES */
+.maa-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.navy-title, .navy-text { color: var(--navy); }
+.orange-label { 
+    color: rgb(4, 0, 34); 
+    font-weight: 700; 
+    font-size: 0.85rem; 
+    letter-spacing: 1.5px; 
+    margin-bottom: -8px; 
+    display: block; }
+.body-grey { color: var(--dark-grey); line-height: 1.8; font-size: 1rem; margin-bottom: 20px; }
+.white-text { color: #ffffff; }
+.white-p { color: rgba(255,255,255,0.9); line-height: 1.8; }
+.text-center { text-align: center; }
+.mb-50 { margin-bottom: 50px; }
+
+/* SECTION 1: INTRO (NEW 50/50 SPLIT) */
+.maa-about-intro { padding: 100px 0; background: #ffffff; }
+.maa-split-row { display: flex; align-items: center; gap: 60px; }
+
+.maa-col-image { flex: 1; }
+.image-wrapper { position: relative; width: 100%; }
+.maa-main-img { width: 100%; height: auto; border-radius: 20px; display: block; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+
+/* COMPACT MINI BADGE */
+.maa-mini-badge {
+    position: absolute; bottom: -20px; right: -15px; 
+    background: var(--orange); color: #fff; padding: 25px 20px; 
+    border-radius: 12px; text-align: center; box-shadow: 0 8px 20px rgba(255, 145, 0, 0.3);
+}
+.badge-num { display: block; font-size: 1.5rem; font-weight: 800; line-height: 1; text-align: left; }
+.badge-txt { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+
+.maa-col-text { flex: 1; }
+.navy-title { font-size: 2.8rem; margin-bottom: 20px; line-height: 1.1; }
+
+/* 4-ITEM FEATURE GRID */
+.maa-feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 35px; }
+.feature-item { display: flex; align-items: flex-start; gap: 12px; }
+.feature-item i { color: var(--orange); font-size: 1.2rem; margin-top: 4px; }
+.feature-content strong { color: var(--navy); font-weight: 700; display: block; font-size: 1rem; }
+.body-grey-small { color: var(--light-grey); font-size: 0.85rem; margin: 0; line-height: 1.4; }
+
+/* SECTION 2: MISSION/PHILOSOPHY BANNER */
+.maa-mission-philosophy { background: var(--navy); padding: 80px 0; }
+.fc-flex-split { display: flex; gap: 50px; text-align: center; }
+.mission-icon { font-size: 2.5rem; color: var(--orange); margin-bottom: 20px; }
+.mission-box, .philosophy-box { flex: 1; }
+
+/* SECTION 3: VALUES & STATS */
+.maa-values-section { padding: 100px 0; background: var(--light-bg); }
+.values-card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+.v-card { background: #fff; padding: 40px 20px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; transition: 0.3s; }
+.v-card:hover { transform: translateY(-5px); }
+.v-icon { font-size: 2rem; color: var(--orange); margin-bottom: 20px; }
+.maa-stats-row { display: flex; justify-content: space-around; margin-top: 80px; padding-top: 50px; border-top: 1px solid #ddd; }
+.stat-box h3 { font-size: 2.8rem; color: var(--orange); margin-bottom: 5px; font-weight: 800; min-width: 100px; }
+
+/* SECTION 4: PRINCIPAL */
+.maa-ceo-section { padding: 100px 0; }
+.ceo-card { display: flex; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #eee; }
+.ceo-img-side { flex: 1; }
+.ceo-img-side img { width: 100%; height: 100%; object-fit: cover; }
+.ceo-text-side { flex: 1.5; padding: 60px; }
+.ceo-quote { background: #fdfdfd; padding: 30px; border-radius: 12px; margin-top: 30px; border-left: 6px solid var(--orange); font-style: italic; }
+
+/* SECTION 5: WHY US & CTA */
+.maa-why-section { padding: 80px 0; background: var(--light-bg); }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 80px; }
+.why-card { background: #fff; padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.why-card i { font-size: 2.2rem; color: var(--orange); margin-bottom: 20px; }
+
+.maa-cta-banner { background: var(--navy); padding: 80px 0; text-align: center; background-color: rgb(8, 4, 45); }
+.cta-btns { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+.btn-orange { background: var(--orange); color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; transition: 0.3s; display: inline-block; }
+.btn-outline { border: 2px solid #fff; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; transition: 0.3s; display: inline-block; }
+.btn-orange:hover { background: #e68200; }
+.btn-outline:hover { background: #fff; color: var(--navy); }
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .maa-split-row, .fc-flex-split, .ceo-card, .why-grid { flex-direction: column; text-align: center; }
+    .values-card-grid { grid-template-columns: 1fr 1fr; }
+    .maa-feature-grid { grid-template-columns: 1fr; text-align: left; }
+    .stat-box { width: 50%; margin-bottom: 20px; }
+    .maa-stats-row { flex-wrap: wrap; }
+    .maa-mini-badge { right: 15px; bottom: 15px; }
+}
+
+@media (max-width: 600px) {
+    .values-card-grid { grid-template-columns: 1fr; }
+    .navy-title { font-size: 2rem; }
+    .ceo-text-side { padding: 30px; }
+}
+
+
+
+
+
+
+
+/* CONTAINER & GRID */
+.staff-directory {
+    padding: 60px 0;
+    background-color: #fdfdfd;
+}
+
+.staff-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%; /* Side margins for the screen */
+}
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 people per row */
+    gap: 30px;
+}
+
+/* CARD DESIGN - PREVENTS ZOOMED CROP */
+.staff-card-v2 {
+    position: relative;
+    height: 380px; /* Slightly taller to fit the full torso/shoulders */
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #ffffff; /* Matches the white background of your photos */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform 0.4s ease;
+}
+
+.staff-photo {
+    width: 100%;
+    height: 100%;
+    /* THE FIX: 'contain' shows the full photo without zooming/cropping */
+    object-fit: contain; 
+    object-position: center;
+    background-color: #fff;
+}
+
+.staff-info-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 50px 15px 15px;
+    /* Soft white fade so the bottom of the photo isn't cut off abruptly */
+    background: linear-gradient(to top, white 35%, rgba(255,255,255,0.8) 65%, transparent);
+    text-align: center;
+}
+
+.staff-name { 
+    color: #002d5b; 
+    font-size: 1.25rem; 
+    margin-bottom: 2px; 
+    font-weight: 800; 
+}
+
+.staff-role { 
+    color: #ff9100; 
+    font-size: 0.8rem; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+
+/* FULL PROFILE BUTTON */
+.view-btn-container {
+    max-height: 0;
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.view-btn {
+    font-size: 0.75rem;
+    color: #002d5b;
+    background: #f0f4f8;
+    padding: 6px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 700;
+}
+
+.staff-card-v2:hover { transform: translateY(-5px); }
+.staff-card-v2:hover .view-btn-container { max-height: 50px; opacity: 1; }
+
+/* DIALOGUE BOX (MODAL) */
+.modal-overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 45, 91, 0.85); /* Deep navy glass effect */
+    backdrop-filter: blur(5px);
+    display: none; 
+    align-items: center; 
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: #fff; 
+    padding: 40px; 
+    border-radius: 20px;
+    width: 90%; 
+    max-width: 500px; 
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.close-modal {
+    position: absolute; 
+    top: 15px; 
+    right: 20px;
+    font-size: 30px; 
+    cursor: pointer; 
+    color: #999;
+    transition: color 0.3s;
+}
+
+.close-modal:hover { color: #ff9100; }
+
+.modal-divider { border: none; height: 1px; background: #eee; margin: 15px 0; }
+.navy-text { color: #002d5b; font-weight: 700; margin-bottom: 5px; }
+.body-grey { color: #555; font-size: 0.95rem; line-height: 1.5; }
+.orange-label { color: #ff9100; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+
+/* RESPONSIVE FIXES */
+@media (max-width: 992px) { 
+    .staff-grid { grid-template-columns: repeat(2, 1fr); } 
+}
+
+@media (max-width: 600px) { 
+    .staff-grid { grid-template-columns: 1fr; }
+    /* Force button visible for touch devices */
+    .view-btn-container { max-height: 50px; opacity: 1; } 
+    .staff-container { padding: 0 20px; }
+}
+
+
+
+
+
+
+
+/* ALUMNI SECTION */
+/* CONSISTENT SECTION HEADERS */
+.text-center { text-align: center; }
+.mb-50 { margin-bottom: 50px; }
+
+
+.navy-title {
+    color: rgb(4, 0, 34); /* Maxwell Navy */
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.body-grey {
+    color: #666;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* STATS RIBBON */
+.alumni-stats-bar {
+    background: rgb(4, 0, 34); /* Maxwell Navy */
+    padding: 40px 0;
+    margin-top: -50px; /* Overlaps the hero slightly */
+    position: relative;
+    z-index: 10;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: rgb(255, 145, 0); /* Maxwell Orange */
+}
+
+.stat-label {
+    color: #fff;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* INTRO GRID */
+.alumni-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.alumni-image-feature {
+    position: relative;
+}
+
+.feature-img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 20px 20px 0px rgb(255, 145, 0); /* Creative orange offset shadow */
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: rgb(4, 0, 34);
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+/* REUSING YOUR MODAL LOGIC */
+.alumni-spotlight {
+    background-color: #fdfdfd; /* Light shade background */
+}
+
+/* BUTTONS */
+.cta-button-orange {
+    display: inline-block;
+    background: rgb(255, 145, 0);
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.cta-button-orange:hover {
+    background: rgb(4, 0, 34);
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .alumni-intro-grid { grid-template-columns: 1fr; }
+    .stats-grid { flex-direction: column; gap: 30px; }
+}
+
+/* CHAPTER CARDS */
+.chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.body-grey {
+    color: #666; /* Your standard professional dark grey */
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Optional: Make the chapter titles Navy to match the site theme */
+.chapter-card h3 {
+    color: rgb(4, 0, 34); /* Maxwell Navy */
+    margin: 15px 0 10px 0;
+    font-weight: 700;
+}
+
+.chapter-card {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.3s;
+    border-bottom: 4px solid transparent;
+}
+
+.chapter-card i {
+    font-size: 2.5rem;
+    color: rgb(255, 145, 0);
+    margin-bottom: 20px;
+}
+
+.chapter-card:hover {
+    transform: translateY(-10px);
+    border-color: rgb(255, 145, 0);
+}
+
+/* MEMORY GRID (Masonry Look) */
+.memory-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.memory-item {
+    flex: 1 1 200px;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.memory-item.large { flex: 2 1 400px; }
+
+.memory-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: grayscale(100%); transition: 0.5s;
+}
+
+.memory-item:hover img { filter: grayscale(0%); transform: scale(1.1); }
+
+/* FORM WRAPPER */
+.form-wrapper {
+    background: rgb(4, 0, 34);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.form-info { padding: 60px; background: url('images/pattern-bg.png'); }
+.alumni-form { padding: 60px; background: #fff; display: flex; flex-direction: column; gap: 15px; }
+.alumni-form input, .alumni-form textarea {
+    padding: 15px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .form-wrapper { grid-template-columns: 1fr; }
+}
+
+
+
+
+
+
+/* GALLERY PAGE */
+/* Filter Buttons Styling */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1.5px solid #ddd;
+    background: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: #ff9100;
+    color: white;
+    border-color: #ff9100;
+    box-shadow: 0 4px 15px rgba(255, 145, 0, 0.3);
+}
+
+/* Grid Layout */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 350px;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Category Tag (Top Left) */
+.category-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ff9100;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    backdrop-filter: blur(5px);
+}
+
+/* Color assignments */
+.tag-purple { background: rgba(155, 89, 182, 0.85); } /* Maxwell Life */
+.tag-blue   { background: rgba(52, 152, 219, 0.85); } /* Mission Trips */
+.tag-green  { background: rgba(46, 204, 113, 0.85); } /* School Events */
+.tag-yellow { background: rgba(241, 196, 15, 0.85); color: #333 !important; } /* Camping - Darker text for yellow */
+
+/* Hover Overlay */
+.item-overlay {
+    position: absolute;
+    bottom: -100%; /* Hidden initially */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    transition: 0.4s ease;
+}
+
+.gallery-item:hover .item-overlay {
+    bottom: 0;
+}
+
+.overlay-info h3 { color: white; margin: 0; font-size: 1.2rem; }
+.overlay-info p { color: #ccc; font-size: 0.9rem; margin: 5px 0; }
+.rating { color: #ff9100; font-weight: bold; }
+
+.gallery-item:hover img {
+    /* Zooms the image in by 10% */
+    transform: scale(1.1); 
+}
+
+
+
+
+
+
+
+
+
+/* This targets any section where you want labels and titles close together */
+.tight-header .orange-label {
+    display: block;      /* Ensures it takes its own line */
+    margin-bottom: 2px !important; /* Forces the gap to be tiny */
+    padding-bottom: 0;
+}
+
+.tight-header .navy-title {
+    margin-top: 0 !important;   /* Removes the large default browser gap */
+    line-height: 1.1;           /* Shrinks the 'invisible box' around the text */
+    padding-top: 0;
+}
+
+.maa-btn-primary {
+    display: inline-block;
+    background-color: #ff9100;
+    color: white;
+    padding: 18px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(255, 145, 0, 0.2);
+}
+
+.maa-btn-primary:hover {
+    background-color: #e68200;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 145, 0, 0.4);
+    color: white;
+}
+
+/* Optional: Subtle animation for the paper plane icon */
+.maa-btn-primary:hover i {
+    transform: translateX(5px) translateY(-2px);
+    transition: 0.3s;
+}
+
+
+
+
+
+
+
+
+
+
+/*BOYS DORM PAGE*/
+.feature-row {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+.row-reverse {
+    flex-direction: row-reverse;
+}
+
+.feature-image {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.feature-image img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s ease;
+    display: block;
+}
+
+.feature-image:hover img {
+    transform: scale(1.05);
+}
+
+.feature-text {
+    flex: 1;
+}
+
+.step-number {
+    color: #ff9100;
+    font-weight: 800;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.feature-text h3 {
+    color: rgba(4, 0, 34, 1) !important;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+/* RESPONSIVE FIX FOR MOBILE */
+@media (max-width: 768px) {
+    .feature-row, .row-reverse {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .feature-text h3 {
+        font-size: 1.5rem;
+    }
+}
+
+
+
+
+
+.deans-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.dean-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 29, 61, 0.05);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.dean-card:hover {
+    transform: translateY(-10px);
+}
+
+.dean-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+}
+
+.dean-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.dean-card:hover .dean-image img {
+    transform: scale(1.1);
+}
+
+.dean-content {
+    padding: 40px;
+    text-align: center;
+}
+
+.dean-role {
+    display: inline-block;
+    background: rgba(255, 145, 0, 0.1);
+    color: #ff9100;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.dean-quote {
+    font-style: italic;
+    color: #666;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.dean-social {
+    margin-top: 20px;
+    color: #002d5b;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* RESPONSIVE: Stack them on mobile */
+@media (max-width: 992px) {
+    .deans-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+/*CAFETERIA*/
+@media (max-width: 768px) {
+    .floating-caption {
+        position: static !important; /* Removes the float on mobile */
+        margin: -20px 20px 0 !important;
+        max-width: none !important;
+        text-align: center;
+    }
+    .main-feature-box .feature-image {
+        height: 300px !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   ASB DIRECTORY STYLES (3-COLUMN, FIXED MARGINS)
+   ========================================================================== */
+
+/* CONTAINER & GRID */
+/* President Spotlight Styles */
+.president-box {
+    display: flex;
+    align-items: stretch; /* Forces image and text to be the same height */
+    background: #002d5b;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.pres-img {
+    flex: 1;
+    display: flex; /* Helps with alignment */
+}
+
+.pres-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the photo fills the space without stretching */
+    display: block;
+}
+
+.pres-text {
+    flex: 1.2;
+    padding: 60px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers text vertically next to the photo */
+}
+
+.pres-label { color: #ff9100; font-weight: 700; text-transform: uppercase; font-size: 0.9rem; }
+.pres-text h2 { color: white; font-size: 2.8rem; margin: 15px 0; line-height: 1.2; }
+.pres-quote { font-style: italic; font-size: 1.2rem; line-height: 1.8; color: #e2e8f0; }
+.pres-name { margin-top: 30px; color: #ff9100; font-size: 1.4rem; }
+.pres-year { font-size: 0.9rem; opacity: 0.8; }
+
+/* MOBILE RESPONSIVE: Stacks the photo on top of the text */
+@media (max-width: 992px) {
+    .president-box {
+        flex-direction: column; /* Stacks image on top, text below */
+    }
+
+    .pres-img {
+        height: 400px; /* Gives the photo a clear area on mobile */
+    }
+
+    .pres-text {
+        padding: 40px 25px;
+        text-align: center;
+    }
+
+    .pres-text h2 {
+        font-size: 2rem !important;
+    }
+}
+
+.staff-directory {
+    padding: 60px 0;
+    background-color: #fdfdfd;
+}
+
+.staff-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+}
+
+/* CARD DESIGN - FIXED FOR FULL PHOTOS */
+.staff-card-v2 {
+    position: relative;
+    height: 380px; /* Slightly taller to accommodate the full torso */
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #fff; /* Ensures white background if image doesn't fill width */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform 0.4s ease;
+}
+
+.staff-photo {
+    width: 100%;
+    height: 100%;
+    /* THE FIX: 'contain' prevents cropping, or we use 'cover' with top alignment */
+    object-fit: contain; 
+    object-position: center;
+    background-color: #fff; /* Matches your photo background */
+}
+
+.staff-info-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 60px 15px 15px;
+    /* Adjusted gradient to be more subtle so it doesn't hide the clothes */
+    background: linear-gradient(to top, white 30%, rgba(255,255,255,0.8) 60%, transparent);
+    text-align: center;
+}
+
+.staff-name { color: #002d5b; font-size: 1.2rem; margin-bottom: 2px; font-weight: 800; }
+.staff-role { color: #ff9100; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+
+/* VIEW BUTTON */
+.view-btn-container {
+    max-height: 0;
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.view-btn {
+    font-size: 0.75rem;
+    color: #002d5b;
+    background: #f0f4f8;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.staff-card-v2:hover { transform: translateY(-5px); }
+.staff-card-v2:hover .view-btn-container { max-height: 50px; opacity: 1; }
+
+/* MODAL STYLES (Dialogue Box) */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 45, 91, 0.85);
+    backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: #fff; padding: 40px; border-radius: 20px;
+    width: 90%; max-width: 500px; position: relative;
+}
+
+.close-modal {
+    position: absolute; top: 15px; right: 20px;
+    font-size: 30px; cursor: pointer; color: #999;
+}
+
+.modal-divider { border: none; height: 1px; background: #eee; margin: 15px 0; }
+.navy-text { color: #002d5b; font-weight: 700; margin-bottom: 5px; }
+.body-grey { color: #666; font-size: 0.95rem; line-height: 1.5; }
+.orange-label { color: #ff9100; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+
+/* RESPONSIVE */
+@media (max-width: 992px) { .staff-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { 
+    .staff-grid { grid-template-columns: 1fr; }
+    .view-btn-container { max-height: 50px; opacity: 1; } 
+}
+
+/* ASB Call to Action Button */
+.asb-btn-cta {
+    display: inline-block;
+    padding: 15px 35px;
+    font-size: 1rem;
+    font-weight: 700;
+    background: #ff9100; /* Original Orange */
+    color: white !important;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 4px 15px rgba(255, 145, 0, 0.3);
+    border: none;
+    cursor: pointer;
+}
+
+
+/* THE HOVER EFFECT */
+.asb-btn-cta:hover {
+    background: #e68200; /* Slightly darker orange */
+    transform: translateY(-3px); /* Lifts the button up */
+    box-shadow: 0 8px 25px rgba(255, 145, 0, 0.5); /* Glowing shadow */
+    letter-spacing: 1px; /* Subtle text expansion */
+}
+
+/* Active state for when it is clicked */
+.asb-btn-cta:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(255, 145, 0, 0.3);
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   CONTACT US PAGE - FINAL STABLE LAYOUT (NO SCROLL)
+   ========================================================================== */
+
+.contact-section { 
+    background-color: #f8f4f0; 
+    padding: 80px 0; 
+}
+
+/* THE CONTAINER: Limits width and prevents side-scrolling */
+.staff-container {
+    max-width: 1250px; /* Safe desktop width */
+    width: 98%;       
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box; 
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 3%; /* Percentage gap helps keep the total width under 100% */
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* LEFT COLUMN: FORM CARD (50% Width) */
+.contact-form-card {
+    flex: 1.4; 
+    background: #fff;
+    padding: 40px; 
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+.contact-form-card h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #040022; /* Your default dark blue */
+    margin-bottom: 10px;
+}
+
+.contact-form-card p {
+    font-size: 1.1rem;
+    color: #4a5568;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+/* This targets the placeholder text in all browsers */
+.form-group input::placeholder, 
+.form-group textarea::placeholder,
+.form-group select::placeholder {
+    /* PLAY WITH THIS NUMBER: 0.9rem is usually the sweet spot */
+    font-size: 1.0rem; 
+    
+    /* You can also adjust the color and weight to match your grey style */
+    color: #a0aec0; 
+    font-weight: 400; 
+}
+
+/* For Safari and Chrome */
+.form-group input::-webkit-input-placeholder { font-size: 0.9rem; }
+/* For Firefox */
+.form-group input::-moz-placeholder { font-size: 0.9rem; }
+
+.form-row { 
+    display: flex; 
+    gap: 20px; 
+    margin-bottom: 20px; 
+}
+
+.form-group { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    margin-bottom: 15px; 
+}
+
+.form-group label { 
+    font-weight: 700; 
+    font-size: 0.9rem; 
+    margin-bottom: 8px; 
+    color: #333; 
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    padding: 14px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff9100;
+}
+
+/* RIGHT COLUMN: INFO PANELS (Takes remaining 47% space) */
+.contact-info-column {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    box-sizing: border-box;
+    min-width: 0; /* Prevents internal content from pushing box wider */
+}
+
+.info-card-large {
+    padding: 25px; 
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+
+/* BUSINESS HOURS SPECIFIC STYLES */
+.business-hours-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.hours-item {
+    display: flex;
+    justify-content: space-between; /* Pushes text to the left and time to the right */
+    align-items: center;
+    font-weight: 600;
+    color: #1a222d;
+    font-size: 0.95rem; /* Matches your reduced font size preference */
+}
+
+.orange-text {
+    color: #ff9100;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.grey-text {
+    color: #a0aec0;
+    font-weight: 600;
+}
+
+/* Tightening the divider for the business hours card */
+.white-panel .dashed-divider {
+    border-bottom: 1px solid #f0f0f0; /* Use a solid light line for white panels */
+    margin: 12px 0;
+    height: 0;
+}
+
+.dark-panel { 
+    background: #001a33;
+    color: #fff; 
+}
+
+.white-panel { 
+    background: #fff; 
+    color: #333; 
+}
+
+/* HEADER STYLE IN PANELS */
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.panel-header i { 
+    font-size: 1.4rem; 
+    color: #ff9100; 
+}
+
+.panel-header h3 { 
+    font-size: 1.5rem; 
+    font-weight: 800; 
+    margin: 0; 
+    letter-spacing: -0.5px; 
+}
+
+/* ITEM CONTENT & ICONS */
+.white-panel .panel-header h3 {
+    /* Play with this number: 1rem is small, 1.2rem is medium */
+    font-size: 1.2rem; 
+    
+    font-weight: 700; /* Makes it slightly less chunky than the main title */
+    color: #333;      /* Dark grey color from 34.PNG */
+    margin: 0;
+}
+
+.panel-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.icon-box-orange {
+    background: #ff9100;
+    color: white;
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.panel-label {
+    display: block;
+    color: #ff9100; 
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+/* THE DASHED LINE DIVIDER */
+.dashed-divider {
+    height: 1px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    margin: 25px 0;
+}
+
+/* HOVER EFFECTS FOR LINKS (Phone & Email) */
+.hover-link {
+    display: block;
+    color: #e2e8f0; 
+    text-decoration: none;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-link i {
+    margin-right: 8px;
+    color: #ff9100; 
+}
+
+.hover-link:hover {
+    color: #ff9100; /* Maxwell Orange on hover */
+    padding-left: 8px; /* Subtle movement effect */
+}
+
+/* SOCIAL MEDIA GRID (4 ICONS) */
+.social-grid-four {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ff9100;
+    color: white;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+.social-btn:hover {
+    background: #1a222d;
+    transform: scale(1.15) rotate(10deg);
+}
+
+/* RESPONSIVE: Stacks columns on smaller screens to prevent squashing */
+@media (max-width: 992px) {
+    .contact-wrapper { 
+        flex-direction: column; 
+    }
+    .contact-form-card, 
+    .contact-info-column {
+        width: 100%;
+        flex: none;
+    }
+    .form-row { 
+        flex-direction: column; 
+        gap: 0; 
+    }
+}
+
+/* MAP SECTION STYLING */
+.map-section {
+    padding: 60px 0;
+    background-color: #f8f9fa; /* Matches the light background in your screenshots */
+}
+
+.section-title-center {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title-center h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1a222d;
+    margin-bottom: 10px;
+}
+
+.section-title-center p {
+    /* This is the dark grey color used in your contact boxes */
+    color: #1a222d; 
+    
+    font-size: 1.1rem; /* Adjusting size for better readability */
+    font-weight: 500;
+    margin-top: 5px;
+    opacity: 0.9;      /* Gives it that slightly softer "grey" look */
+}
+
+.map-wrapper {
+    width: 100%;
+    border-radius: 20px; /* Matches the rounded corners of your contact boxes */
+    overflow: hidden;    /* Ensures the map corners are also rounded */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 8px solid #ffffff; /* Adds the white frame seen in the image */
+    z-index: 1; /* Ensures the map is on the base layer */
+}
+
+iframe {
+    pointer-events: auto !important; /* Makes sure the map is clickable/scrollable */
+}
+
+.map-wrapper iframe {
+    display: block;
+    width: 100%;
+    /* This ensures there's no tiny gap at the bottom of the white frame */
+}
+
+/* Make it responsive for phone screens */
+@media (max-width: 768px) {
+    .map-wrapper iframe {
+        height: 300px; /* Shorter map for mobile phones */
+    }
+    .section-title-center h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Loading State Styling */
+.btn-loading {
+    opacity: 0.7;
+    pointer-events: none; /* Prevents double clicks */
+    background-color: #e68200 !important; /* Slightly darker orange */
+}
+
+#btn-loader i {
+    margin-right: 8px;
+}
+
+/* Custom Success Message Styling */
+.success-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    z-index: 1000;
+    width: 90%;
+    max-width: 400px;
+}
+
+.success-overlay i {
+    font-size: 60px;
+    color: #28a745;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.success-overlay h3 {
+    color: #1a222d;
+    margin-bottom: 10px;
+}
+
+.success-overlay p {
+    color: #666;
+}
+
+.overlay-backdrop {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    backdrop-filter: blur(5px);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 1. Remove background from 3-lines button */
+.menu-toggle {
+    background: transparent !important;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: none; /* Hidden on desktop */
+}
+
+/* 2. Style the white lines */
+.menu-toggle span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: white !important;
+    margin: 6px 0;
+    transition: 0.3s;
+}
+
+/* --- UPDATED MOBILE DROPDOWN VISIBILITY FIX --- */
+/* --- FINAL MOBILE DROPDOWN FIX --- */
+/* --- FINAL MOBILE DROPDOWN FIX --- */
+/* --- MOBILE DROPDOWN VISIBILITY FIX (CSS ONLY) --- */
+@media (max-width: 991px) {
+    /* 1. Hide the menu initially */
+    .main-nav .dropdown-menu {
+        display: none !important; 
+        height: 0 !important;
+        overflow: hidden !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        position: static !important;
+        width: 100% !important;
+        background: #111111 !important; /* Dark background for contrast */
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 2. Reveal when JavaScript adds the .open class */
+    .main-nav .dropdown.open .dropdown-menu {
+        display: block !important;
+        height: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        padding: 10px 0 10px 20px !important; /* Indent sub-items */
+    }
+
+    /* 3. Force the sub-links to be visible and white */
+    .main-nav .dropdown.open .dropdown-menu li {
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    .main-nav .dropdown.open .dropdown-menu li a {
+        color: #ffffff !important; /* Bright White text */
+        display: block !important;
+        padding: 12px 0 !important;
+        font-size: 16px !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        text-align: left !important;
+    }
+}
+
+@media (max-width: 992px) {
+    .menu-toggle { display: flex; flex-direction: column; }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: #1a1a1a; /* Dark mobile background */
+        transition: 0.3s ease-in-out;
+        z-index: 1000;
+        padding-top: 80px;
+    }
+
+    .main-nav.active { right: 0; }
+
+    
+
+    /* --- MOBILE DROPDOWN LOGIC --- */
+    .dropdown-menu {
+        max-height: 0; /* Hidden by default */
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        background: #2a2a2a;
+        list-style: none;
+        padding-left: 20px;
+    }
+
+    /* When the parent LI has the 'open' class, show the menu */
+    .dropdown.open .dropdown-menu {
+        max-height: 500px; /* Large enough to show all items */
+        padding: 10px 0;
+    }
+
+    .main-nav ul li a {
+        color: white;
+        display: block;
+        padding: 15px;
+        text-decoration: none;
+        border-bottom: 1px solid #333;
+    }
+}
+
+
+@media (max-width: 992px) {
+    /* Force main list to be vertical */
+    .main-nav ul {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 20px !important;
+    }
+
+    .main-nav ul li {
+        width: 100% !important;
+        position: relative;
+    }
+
+    /* Reset the sub-menu so it's NOT absolute or floating */
+    .dropdown-menu {
+        display: none; /* Hide by default */
+        position: static !important; /* Forces it to sit in the vertical list */
+        width: 100% !important;
+        background: #2a2a2a !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    /* THE FIX: When clicked (open class added by JS), show the menu */
+    .dropdown.open .dropdown-menu {
+        display: block !important;
+    }
+
+    /* Style the sub-links so they are clear and clickable */
+    .dropdown-menu li a {
+        padding: 15px 30px !important;
+        display: block !important;
+        color: #ffffff !important;
+        font-size: 14px !important;
+        border-bottom: 1px solid #444;
+        text-align: left !important;
+    }
+}
+
+
+
+
+
+
+
+/* --- MOBILE HERO & STATS RESET --- */
+@media (max-width: 768px) {
+    /* 1. Shrink the big "Maxwell" text so it fits the screen */
+    .hero-content h1 {
+        font-size: 24px !important; 
+        margin-top: 80px !important; /* Pushes text down so it's not under the logo */
+        line-height: 1.2 !important;
+        padding: 0 10px !important;
+    }
+
+    /* 2. Shrink the sub-heading text */
+    .hero-content p {
+        font-size: 14px !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* 3. Force the stat bubbles to stack vertically instead of side-by-side */
+    .badge-container {
+        display: flex !important;
+        flex-direction: column !important; 
+        align-items: center !important;
+        width: 100% !important;
+        gap: 10px !important;
+        position: static !important; /* Removes them from "floating" over text */
+    }
+
+    /* 4. Make each bubble (1947 Founded, etc.) thin and wide to fit the phone */
+    .stat-badge {
+        width: 85% !important;
+        max-width: 280px !important;
+        padding: 10px 15px !important;
+        margin: 5px 0 !important;
+        display: flex !important;
+        flex-direction: row !important; /* Keeps icon and text side-by-side inside the bubble */
+        justify-content: flex-start !important;
+        height: auto !important;
+    }
+
+    /* 5. Adjust the icon size inside the bubbles */
+    .stat-badge i {
+        font-size: 20px !important;
+        margin-right: 15px !important;
+    }
+
+    /* 6. Fix the text size inside the bubbles */
+    .stat-info h3 {
+        font-size: 16px !important;
+        margin: 0 !important;
+    }
+
+    .stat-info p {
+        font-size: 11px !important;
+        margin: 0 !important;
+    }
+}
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+    /* 1. Prevent the Cafeteria/Admissions hero text from being too big */
+    .admissions-container h1 {
+        font-size: 2rem !important;
+        margin-top: 40px !important;
+        line-height: 1.1 !important;
+    }
+
+    /* 2. Fix the padding so text doesn't hit the edges of the phone */
+    .admissions-container {
+        padding: 0 20px !important;
+        text-align: center;
+    }
+
+    .admissions-container p {
+        font-size: 0.95rem !important;
+        margin-top: 15px !important;
+    }
+
+    /* 3. Ensure the badge ("THE CAFETERIA") fits */
+    .est-badge {
+        font-size: 0.8rem !important;
+        margin-bottom: 10px !important;
+    }
+}
+
+
+
+
+
+.main-nav a.active {
+    color: #f39c12; /* Or your preferred highlight color */
+    font-weight: bold;
+    border-bottom: 2px solid #f39c12;
+}
+
+
+
+
+/* Styling for the important notes in the calendar */
+.important-note {
+    display: inline-block;
+    background-color: #fff3e0; /* Light orange background */
+    color: #ef6c00;            /* Deep orange text */
+    border: 1px solid #ffe0b2;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-top: 5px;
+    font-size: 0.9em;
+}
+
+
+
+/* This recreates the orange/yellow bracket look from your original design */
+.important-bracket {
+    display: inline-block;
+    background-color: #fff3e0; /* Light yellow/orange background */
+    color: #d47019;            /* Maxwell Orange text */
+    border: 1px solid #ffe0b2;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-top: 8px;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+
+
+
+
+
+
+
+
+

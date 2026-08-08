@@ -1,0 +1,2 @@
+# Change 'maxwell' to your actual folder name
+ErrorDocument 404 /maxwell-website/404.php

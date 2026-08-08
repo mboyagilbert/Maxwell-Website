@@ -1,0 +1,91 @@
+<div class="contact-form-card">
+    <h2>Send Us a Message</h2>
+    <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+    
+    <form action="contact_handler.php" method="POST" class="main-contact-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Full Name *</label>
+                <input type="text" name="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email Address *</label>
+                <input type="email" name="email" placeholder="john@example.com" required>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-phone"></i> Phone Number</label>
+                <input type="text" name="phone" placeholder="+254 700 000 000">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-bookmark"></i> Subject *</label>
+                <select name="subject" required>
+                    <option value="">Select a subject</option>
+                    <option value="Admissions">Admissions</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Alumni">Alumni</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label><i class="fas fa-comment"></i> Your Message *</label>
+            <textarea name="message" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+        </div>
+        
+        <button type="submit" id="submit-btn" class="asb-btn-cta" style="width: 100%; border: none; cursor: pointer;">
+            <span id="btn-text">
+                <i class="fas fa-paper-plane"></i> Send Message
+            </span>
+            <span id="btn-loader" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Sending...
+            </span>
+        </button>
+    </form>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    // 1. SPINNER LOGIC
+    // This makes the button spin as soon as it is clicked
+    document.querySelector('.main-contact-form').addEventListener('submit', function() {
+        const btn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnLoader = document.getElementById('btn-loader');
+
+        btn.classList.add('btn-loading');
+        btnText.style.display = 'none';
+        btnLoader.style.display = 'inline-block';
+        // Note: The form then naturally navigates to contact_handler.php
+    });
+
+    // 2. SUCCESS CHECKMARK LOGIC
+    // This checks if the PHP script redirected the user back with a "success" status
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('status') === 'success') {
+            document.getElementById('success-message').style.display = 'block';
+            document.getElementById('backdrop').style.display = 'block';
+            
+            // Clean the URL so the popup doesn't reappear on refresh
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    };
+
+    function closeSuccess() {
+        document.getElementById('success-message').style.display = 'none';
+        document.getElementById('backdrop').style.display = 'none';
+    }
+</script>
